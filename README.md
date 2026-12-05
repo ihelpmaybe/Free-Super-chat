@@ -4,12 +4,18 @@
 
 ## Get it
 
-Download the latest Windows installer from  
-https://github.com/ihelpmaybe/Free-Super-chat/releases/latest  
-(`PulseTEXT-Desk-Setup.exe`)
+| | |
+|---|---|
+| Peek | https://ihelpmaybe.github.io/free-super-chat/ |
+| Installer | [PulseTEXT-Desk-Setup.exe (1.0.1)](https://github.com/ihelpmaybe/Free-Super-chat/releases/download/1.0.1/PulseTEXT-Desk-Setup.exe) |
 
-Peek: https://ihelpmaybe.github.io/free-super-chat/  
-(tip jar · Surveys · X on the shared hub footer)
+### Checksum (1.0.1)
+
+| File | SHA-256 |
+|------|---------|
+| `PulseTEXT-Desk-Setup.exe` | `3fc42919eca0e127266f9bee22936ecb3541ffa027f3eb19ef8f5f82c44d7a3c` |
+
+Peek HTML in this repo (`index.html`) is the same face as the hub Pages path — edit here, copy to `ihelpmaybe.github.io/free-super-chat/`.
 
 ## Start here
 
@@ -29,7 +35,6 @@ Host stack source stays private (`PulseTEXT-back`).
 
 ## Hygiene
 
-This release repo ships the installer + this README. No seeds, private keys, or operator machine paths.
+This release repo ships the installer + peek + this README. No seeds, private keys, or operator machine paths.
 
 **License:** MIT (see `LICENSE`).
-
