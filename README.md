@@ -30,3 +30,6 @@ Host stack source stays private (`PulseTEXT-back`).
 ## Hygiene
 
 This release repo ships the installer + this README. No seeds, private keys, or operator machine paths.
+
+**License:** MIT (see `LICENSE`).
+
