@@ -208,39 +208,9 @@ button.caller-profile-btn:hover {
   font-size: 0.95rem;
 }
 
-.caller-avg small {
-  font-weight: 500;
-  opacity: 0.75;
-}
-
-.caller-avg.rating-hot {
-  color: #ffd56a;
-  border-color: rgba(255, 213, 106, 0.45);
-}
-
-.caller-avg.rating-good {
-  color: #7dffa3;
-  border-color: rgba(125, 255, 163, 0.4);
-}
-
-.caller-avg.rating-meh {
-  color: #c9c2b4;
-}
-
-.caller-avg.rating-skip {
-  color: #ff8f8f;
-  border-color: rgba(255, 143, 143, 0.4);
-}
-
 @media (max-width: 720px) {
   .msg-head {
     flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 520px) {
-  .taste-boxes {
-    grid-template-columns: 1fr;
   }
 }
 

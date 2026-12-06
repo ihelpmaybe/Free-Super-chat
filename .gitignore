@@ -11,3 +11,5 @@ tip/node_modules/
 .DS_Store
 **/_peel_*.py
 **/*_peel_*.py
+_scan_*.py
+_scrub_*.py
