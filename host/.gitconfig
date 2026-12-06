@@ -1,0 +1,8 @@
+# Product identity only. After clone:
+#   git config --local include.path ../.gitconfig
+#   git config --local core.hooksPath .githooks
+# or: npm run git:lock
+[user]
+	name = PulseTEXT
+	email = pulsetext@users.noreply.github.com
+	useConfigOnly = true

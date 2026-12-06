@@ -1,0 +1,11 @@
+node_modules/
+host/node_modules/
+host/dist/
+host/data/
+host/.tools/
+host/.env
+host/.env.*
+!host/.env.example
+tip/node_modules/
+*.log
+.DS_Store

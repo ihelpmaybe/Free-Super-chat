@@ -1,0 +1,18 @@
+#!/bin/sh
+# Block personal git identity on this repo. Does not change global git config.
+ident=$(git var GIT_AUTHOR_IDENT) || exit 1
+email=$(printf '%s\n' "$ident" | sed -n 's/.*<\([^>]*\)>.*/\1/p' | tr 'A-Z' 'a-z')
+
+case "$email" in
+"" )
+  echo "git: set this repo's identity first (npm run git:lock)" >&2
+  exit 1
+  ;;
+*@gmail.com|*@googlemail.com|*@yahoo.*|*@ymail.com|*@hotmail.*|*@outlook.*|*@live.com|*@msn.com|*@icloud.com|*@me.com|*@mac.com|*@proton.me|*@protonmail.com|*@aol.com )
+  echo "git: refusing personal email <$email>" >&2
+  echo "git: this repo uses a product identity. Run: npm run git:lock" >&2
+  exit 1
+  ;;
+esac
+
+exit 0

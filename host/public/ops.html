@@ -1,0 +1,672 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PulseTEXT · inbox</title>
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="PulseTEXT Ops desk for stream hosts. Not financial advice." />
+    <style>html,body{background:#000;color:#e8e8e8;margin:0}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="ops-page">
+    <div class="noise" aria-hidden="true"></div>
+    <header class="top">
+      <p class="brand"><a href="/" class="brand-link">PulseTEXT</a> <span class="muted">/ show</span></p>
+      <div class="top-actions">
+        <span id="liveDot" class="meta">● live</span>
+        <button type="button" class="btn" id="chainWatchBtn">Watch PulseChain</button>
+        <button type="button" class="ghost" id="howtoBtn">How to</button>
+        <button
+          type="button"
+          class="btn"
+          id="deskMenuBtn"
+          aria-expanded="false"
+          aria-controls="deskDrawer"
+        >Menu</button>
+      </div>
+    </header>
+
+    <div id="deskDrawer" class="desk-drawer" hidden>
+      <div class="desk-drawer-backdrop" data-drawer-dismiss></div>
+      <aside
+        class="desk-drawer-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="deskDrawerTitle"
+      >
+        <header class="modal-head">
+          <h2 id="deskDrawerTitle">Menu</h2>
+          <button type="button" class="ghost modal-close" id="deskDrawerClose" aria-label="Close">
+            Close
+          </button>
+        </header>
+        <nav class="desk-drawer-nav">
+          <a class="btn" id="openOverlayBtn" href="/overlay">Open overlay</a>
+          <button type="button" class="btn" id="settingsBtn">Settings</button>
+          <button type="button" class="btn" id="howtoBtnMenu">How to</button>
+          <button type="button" class="btn" id="refreshPayeeBtn">Refresh</button>
+        </nav>
+      </aside>
+    </div>
+
+    <main class="ops-main">
+      <div class="ops-hero">
+        <div class="panel status ops-hero-status">
+          <h2>On air</h2>
+          <dl class="stats tight">
+            <div>
+              <dt>Lines waiting</dt>
+              <dd id="statSpends">—</dd>
+            </div>
+            <div>
+              <dt>Callers</dt>
+              <dd id="statAccounts">—</dd>
+            </div>
+            <div>
+              <dt>Total tipped</dt>
+              <dd id="paidInLine">—</dd>
+            </div>
+            <div>
+              <dt>Spent on air</dt>
+              <dd id="statSpent">—</dd>
+            </div>
+            <div>
+              <dt>Not verified</dt>
+              <dd id="statUnauth">—</dd>
+            </div>
+          </dl>
+          <p id="payeeMatch" class="mono small muted"></p>
+          <p id="chainWatchLine" class="mono small muted"></p>
+        </div>
+      </div>
+
+      <section class="console">
+        <div class="panel table-panel inbox-panel">
+          <div class="inbox-head">
+            <h2>Caller inbox</h2>
+            <p class="line-filter-meta muted" id="filterMeta"></p>
+          </div>
+          <div class="inbox-tabs" role="tablist" aria-label="Inbox payment status">
+            <button
+              type="button"
+              class="inbox-tab is-on"
+              role="tab"
+              id="inboxTabVerified"
+              data-inbox-tab="verified"
+              aria-selected="true"
+            >
+              Verified / paid <span class="inbox-tab-count" id="inboxVerifiedCount">0</span>
+            </button>
+            <button
+              type="button"
+              class="inbox-tab"
+              role="tab"
+              id="inboxTabUnverified"
+              data-inbox-tab="unverified"
+              aria-selected="false"
+            >
+              Not verified <span class="inbox-tab-count" id="inboxUnverifiedCount">0</span>
+            </button>
+          </div>
+          <p id="inboxTabHint" class="muted small">
+            Checked on PulseChain — success, show wallet, amount, sender, and line commit.
+          </p>
+          <p id="orphanLine" class="mono small muted" hidden></p>
+          <div class="line-filters" id="lineFilters">
+            <label class="line-filter">
+              <span class="line-filter-label">Sort</span>
+              <select id="inboxSort">
+                <option value="newest" selected>Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="tip-desc">Tip · high → low</option>
+                <option value="tip-asc">Tip · low → high</option>
+              </select>
+            </label>
+            <div class="line-filter line-filter-tags">
+              <span class="line-filter-label"
+                >Tag · <strong id="filterTagVal">any</strong></span
+              >
+              <div id="filterTagRow" class="tag-filter-row"></div>
+            </div>
+          </div>
+          <div id="inbox" class="inbox">
+            <p class="muted">No paid lines yet — waiting for callers…</p>
+          </div>
+        </div>
+
+        <div class="panel table-panel">
+          <h2>Recent tips</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Caller</th>
+                  <th>Coin</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="depositRows">
+                <tr>
+                  <td colspan="4" class="muted">No tips yet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="settingsModal" class="modal" hidden>
+      <div class="modal-backdrop" data-settings-dismiss></div>
+      <div
+        class="modal-panel settings-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settingsModalTitle"
+      >
+        <header class="modal-head">
+          <h2 id="settingsModalTitle">Settings</h2>
+          <button type="button" class="ghost modal-close" id="settingsModalClose" aria-label="Close">
+            Close
+          </button>
+        </header>
+        <label class="settings-treasury">
+          Payment wallet
+          <small class="hint">Callers pay this address</small>
+          <input
+            id="settingsTreasury"
+            class="mono"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="0x…"
+          />
+        </label>
+        <div class="settings-treasury-actions">
+          <button type="button" class="btn primary" id="settingsTreasurySave">Save wallet</button>
+        </div>
+        <p id="settingsTreasuryStatus" class="hint mono small"></p>
+        <label class="settings-treasury">
+          Public tip URL
+          <small class="hint">HTTPS callers open. Wallet is not baked into the page — it comes from this box.</small>
+          <input
+            id="settingsPayerUrl"
+            class="mono"
+            type="url"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="https://"
+          />
+        </label>
+        <label class="settings-treasury">
+          Website origin
+          <small class="hint">CORS if the tip UI is on another domain. Leave empty when tip + API share a host.</small>
+          <input
+            id="settingsPayerOrigin"
+            class="mono"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="https://"
+          />
+        </label>
+        <div class="settings-treasury-actions">
+          <button type="button" class="btn primary" id="settingsPayerSave">Save public site</button>
+          <button type="button" class="ghost" id="settingsPayerCopyMeta">Copy meta</button>
+          <button type="button" class="ghost" id="settingsPayerCopyIframe">Copy iframe</button>
+        </div>
+        <p id="settingsPayerStatus" class="hint mono small"></p>
+        <pre id="settingsPayerSnippet" class="settings-snippet" hidden></pre>
+        <label class="settings-treasury">
+          Tip relay URL
+          <small class="hint">Host-owned VPS HTTPS origin. Callers hit this — not your stream PC.</small>
+          <input
+            id="settingsTipRelayUrl"
+            class="mono"
+            type="url"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="https://tips.example.com"
+          />
+        </label>
+        <label class="settings-treasury">
+          Tip relay token
+          <small class="hint">Same as RELAY_TOKEN on the VPS. After Save the box clears on purpose — token stays stored.</small>
+          <input
+            id="settingsTipRelayToken"
+            class="mono"
+            type="password"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="paste token"
+          />
+        </label>
+        <div class="settings-treasury-actions">
+          <button type="button" class="btn primary" id="settingsTipRelaySave">Save tip relay</button>
+          <button type="button" class="ghost" id="settingsTipRelayClear">Clear</button>
+        </div>
+        <p id="settingsTipRelayStatus" class="hint mono small"></p>
+        <label class="toggle-row settings-ai-row">
+          <span>
+            Watch PulseChain
+            <small id="chainWatchHint" class="hint">Off</small>
+          </span>
+          <span class="toggle-actions">
+            <input type="checkbox" id="chainWatchToggle" />
+          </span>
+        </label>
+        <div class="settings-list">
+          <button type="button" class="btn" id="howtoBtnSettings">How to</button>
+          <button type="button" class="btn" id="ttsBtn">On-air voice</button>
+          <button type="button" class="btn" id="overlayCustomBtn">Overlay settings</button>
+          <button type="button" class="btn" id="tagsBtn">Tags</button>
+          <a class="btn" href="/board">Leaderboard</a>
+          <a class="btn" href="/v1/payee/archive?format=csv" download>Download archive</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="ttsModal" class="modal" hidden>
+      <div class="modal-backdrop" data-tts-dismiss></div>
+      <div
+        class="modal-panel tts-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ttsModalTitle"
+      >
+        <header class="modal-head">
+          <h2 id="ttsModalTitle">On-air voice</h2>
+          <button type="button" class="ghost modal-close" id="ttsModalClose" aria-label="Close">
+            Close
+          </button>
+        </header>
+        <p class="hint">Neural is free. Bring your own for OpenAI-compatible or ElevenLabs keys and clones.</p>
+        <div class="settings-tts">
+          <label>
+            Engine
+            <select id="ttsEngine">
+              <option value="neural">Neural (Microsoft)</option>
+              <option value="custom">Bring your own</option>
+              <option value="browser">Browser (device)</option>
+            </select>
+          </label>
+          <div id="ttsByoPanel" class="settings-tts-byo" hidden>
+            <label>
+              Provider
+              <select id="ttsByoProvider">
+                <option value="openai">OpenAI compatible</option>
+                <option value="elevenlabs">ElevenLabs</option>
+              </select>
+            </label>
+            <label>
+              Base URL
+              <input id="ttsByoBaseUrl" type="url" autocomplete="off" placeholder="https://api.openai.com/v1" />
+            </label>
+            <label>
+              Model
+              <input id="ttsByoModel" type="text" autocomplete="off" placeholder="tts-1-hd" />
+            </label>
+            <label>
+              API key
+              <input id="ttsByoKey" type="password" autocomplete="off" placeholder="sk-… or xi-…" />
+            </label>
+            <p id="ttsByoKeyStatus" class="hint mono small"></p>
+            <div class="settings-tts-actions">
+              <button type="button" class="btn primary" id="ttsByoSaveBtn">Save key</button>
+              <button type="button" class="ghost" id="ttsByoClearBtn">Clear key</button>
+            </div>
+            <div class="settings-tts-actions">
+              <button type="button" class="btn" id="ttsImportAccountBtn">Import from account</button>
+              <button type="button" class="btn" id="ttsImportJsonBtn">Import JSON</button>
+              <button type="button" class="ghost" id="ttsExportJsonBtn">Export JSON</button>
+              <input id="ttsImportFile" type="file" accept="application/json,.json" hidden />
+            </div>
+          </div>
+          <label>
+            Voice
+            <select id="ttsVoice"></select>
+          </label>
+          <label>
+            Or paste voice ID
+            <small class="hint">Overrides the dropdown. ElevenLabs clone id, OpenAI name, or en-US-SaraNeural.</small>
+            <input id="ttsVoiceId" type="text" autocomplete="off" spellcheck="false" placeholder="21m00Tcm4TlvDq8ikWAM" />
+          </label>
+          <label>
+            <span class="tts-label-row">Speed <strong id="ttsRateVal">1.00×</strong></span>
+            <input id="ttsRate" type="range" min="0.6" max="1.6" step="0.05" value="1" />
+          </label>
+          <label id="ttsPitchRow">
+            <span class="tts-label-row">Pitch <strong id="ttsPitchVal">1.00</strong></span>
+            <input id="ttsPitch" type="range" min="0.5" max="1.6" step="0.05" value="1" />
+          </label>
+          <label>
+            <span class="tts-label-row">Volume <strong id="ttsVolVal">100%</strong></span>
+            <input id="ttsVolume" type="range" min="0.2" max="1" step="0.05" value="1" />
+          </label>
+          <div class="settings-tts-actions">
+            <button type="button" class="btn" id="ttsPreviewBtn">Preview</button>
+            <button type="button" class="btn primary" id="ttsSaveBtn">Save voice</button>
+          </div>
+          <p id="ttsStatus" class="hint mono small"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tagsModal" class="modal" hidden>
+      <div class="modal-backdrop" data-tags-dismiss></div>
+      <div
+        class="modal-panel tags-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tagsModalTitle"
+      >
+        <header class="modal-head">
+          <h2 id="tagsModalTitle">Tags</h2>
+          <button type="button" class="ghost modal-close" id="tagsModalClose" aria-label="Close">
+            Close
+          </button>
+        </header>
+        <p class="hint" id="tagsModalHint">
+          Create tags here. On each line, tap a gray chip to select it.
+        </p>
+        <form id="tagCreateForm" class="tag-create">
+          <input
+            id="tagNameInput"
+            type="text"
+            maxlength="40"
+            placeholder="New tag…"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn primary" id="tagAddBtn">Add</button>
+        </form>
+        <div id="tagVocab" class="tag-vocab"></div>
+        <p id="tagsModalStatus" class="hint mono small"></p>
+      </div>
+    </div>
+
+    <div id="overlayModal" class="modal" hidden>
+      <div class="modal-backdrop" data-overlay-dismiss></div>
+      <div
+        class="modal-panel overlay-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="overlayModalTitle"
+      >
+        <header class="modal-head">
+          <h2 id="overlayModalTitle">Customize overlay</h2>
+          <button type="button" class="ghost modal-close" id="overlayModalClose" aria-label="Close">
+            Close
+          </button>
+        </header>
+        <p class="hint overlay-modal-hint">Templates stay on this desk. Export a JSON file to share.</p>
+        <form id="overlayCustomForm" class="overlay-config">
+          <div class="overlay-tpl">
+            <label>
+              Template
+              <select id="overlayTplSelect">
+                <option value="">— unsaved —</option>
+              </select>
+            </label>
+            <label>
+              Name
+              <input id="overlayTplName" type="text" maxlength="60" placeholder="Classic card" autocomplete="off" />
+            </label>
+            <div class="overlay-tpl-actions">
+              <button type="button" class="btn" id="overlayTplSave">Save template</button>
+              <button type="button" class="btn" id="overlayTplLoad">Load</button>
+              <button type="button" class="ghost" id="overlayTplDelete">Delete</button>
+              <button type="button" class="ghost" id="overlayTplExport">Export</button>
+              <button type="button" class="ghost" id="overlayTplImport">Import</button>
+              <input id="overlayTplFile" type="file" accept="application/json,.json" hidden />
+            </div>
+          </div>
+          <div class="overlay-config-row">
+            <label>
+              Background
+              <select id="overlayBg">
+                <option value="charcoal">Charcoal (default)</option>
+                <option value="clear">Transparent (OBS)</option>
+              </select>
+            </label>
+            <label>
+              Card position
+              <select id="overlayPos">
+                <option value="bottom">Bottom</option>
+                <option value="bottom-left">Bottom left</option>
+                <option value="bottom-right">Bottom right</option>
+                <option value="center">Center</option>
+                <option value="center-left">Center left</option>
+                <option value="center-right">Center right</option>
+                <option value="top">Top</option>
+                <option value="top-left">Top left</option>
+                <option value="top-right">Top right</option>
+              </select>
+            </label>
+          </div>
+          <label class="spoof-row overlay-tts-row">
+            <span>
+              Overlay TTS
+              <small class="hint">On = speak in OBS only · Off = speak on desk only</small>
+            </span>
+            <input type="checkbox" id="overlaySpeak" />
+          </label>
+          <label class="overlay-css-label">
+            Custom HTML
+            <small class="hint">Tokens: {{name}} {{text}} {{amount}}</small>
+            <textarea
+              id="overlayHtml"
+              rows="5"
+              spellcheck="false"
+            ></textarea>
+          </label>
+          <label class="overlay-css-label">
+            Custom CSS
+            <small class="hint">Live overlay stylesheet</small>
+            <textarea
+              id="overlayCss"
+              rows="6"
+              spellcheck="false"
+            ></textarea>
+          </label>
+          <label>
+            Preview URL
+            <input id="overlayUrlPreview" type="text" readonly class="mono" />
+          </label>
+          <div class="ai-config-actions">
+            <button type="button" class="btn primary" id="overlaySaveBtn">Save</button>
+            <button type="button" class="btn" id="overlayTestBtn">Test</button>
+            <a class="btn" id="overlayOpenCustom" href="/overlay">Open</a>
+            <button type="button" class="ghost" id="overlayCopyUrl">Copy URL</button>
+          </div>
+          <p id="overlayCustomStatus" class="hint mono small"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="callerModal" class="modal" hidden>
+      <div class="modal-backdrop" data-caller-dismiss></div>
+      <div
+        class="modal-panel caller-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="callerModalTitle"
+      >
+        <header class="modal-head">
+          <h2 id="callerModalTitle">Caller</h2>
+          <button type="button" class="ghost modal-close" id="callerModalClose" aria-label="Close">
+            Close
+          </button>
+        </header>
+        <p id="callerModalWallet" class="mono small"></p>
+        <dl class="stats tight caller-profile-stats">
+          <div>
+            <dt>Lines</dt>
+            <dd id="callerModalLines">—</dd>
+          </div>
+          <div>
+            <dt>Spent</dt>
+            <dd id="callerModalSpent">—</dd>
+          </div>
+          <div>
+            <dt>Last seen</dt>
+            <dd id="callerModalLast">—</dd>
+          </div>
+        </dl>
+        <p class="hint">AKAs — names this wallet has used</p>
+        <div id="callerModalAkas" class="caller-aka-list"></div>
+      </div>
+    </div>
+
+    <div id="howtoModal" class="modal" hidden>
+      <div class="modal-backdrop" data-howto-dismiss></div>
+      <div
+        class="modal-panel howto-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="howtoModalTitle"
+      >
+        <header class="modal-head">
+          <h2 id="howtoModalTitle">How to host</h2>
+          <button type="button" class="ghost modal-close" id="howtoModalClose" aria-label="Close">
+            Close
+          </button>
+        </header>
+        <div class="howto-body">
+          <article class="howto-step">
+            <h3>1 · Get a wallet</h3>
+            <p>
+              Callers pay the address you paste in Settings. Any PulseChain wallet works.
+              PulseTEXT never sees your keys.
+            </p>
+            <p class="howto-actions">
+              <a
+                class="btn primary"
+                href="https://internetmoney.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Internet Money</a>
+            </p>
+          </article>
+          <article class="howto-step">
+            <h3>2 · Use PulseChain</h3>
+            <p>This show runs on PulseChain, not Ethereum. Add the chain to your wallet in one tap.</p>
+            <p class="howto-actions">
+              <button type="button" class="btn primary" id="addPulseChainBtn">Add PulseChain</button>
+            </p>
+            <p id="addPulseChainStatus" class="hint mono small"></p>
+          </article>
+          <article class="howto-step">
+            <h3>3 · Get PLS</h3>
+            <p>
+              Callers need a little PLS for gas. If they have none, point them here:
+            </p>
+            <ul class="howto-place-list">
+              <li>
+                <a href="https://bridge.pulsechain.com/" target="_blank" rel="noopener noreferrer">Bridge</a>
+                — from Ethereum (first bridge often includes a little PLS for gas)
+              </li>
+              <li>
+                <a href="https://app.pulsex.com/" target="_blank" rel="noopener noreferrer">PulseX</a>
+                — swap into PLS on PulseChain
+              </li>
+              <li>
+                <a href="https://changenow.io/currencies/pulse" target="_blank" rel="noopener noreferrer">ChangeNOW</a>
+                — cross-chain swap into PLS
+              </li>
+              <li>
+                <a href="https://go.pulsechain.wiki/getting-started/getting-started" target="_blank" rel="noopener noreferrer">Getting started</a>
+                — short PulseChain onboarding guide
+              </li>
+            </ul>
+            <p class="howto-actions">
+              <a
+                class="btn"
+                href="https://bridge.pulsechain.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Bridge</a>
+              <a
+                class="btn"
+                href="https://app.pulsex.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >PulseX</a>
+              <a
+                class="btn"
+                href="https://changenow.io/currencies/pulse"
+                target="_blank"
+                rel="noopener noreferrer"
+              >ChangeNOW</a>
+              <a
+                class="btn"
+                href="https://scan.pulsechain.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Scan</a>
+            </p>
+          </article>
+          <article class="howto-step">
+            <h3>4 · Set payment wallet</h3>
+            <p>
+              Paste your PulseChain address in Settings. That is the wallet callers pay. Turn on
+              <strong>Watch PulseChain</strong> when you want the desk to credit live tips.
+            </p>
+            <p class="howto-actions">
+              <button type="button" class="btn" id="howtoOpenSettings">Open Settings</button>
+            </p>
+          </article>
+          <article class="howto-step">
+            <h3>5 · Public tips (your VPS relay)</h3>
+            <p>
+              Callers never hit the desk. Run the tip relay on <strong>your</strong> VPS
+              (<code>relay/</code>), put HTTPS in front, then paste Tip relay URL + token in Settings.
+              The desk only calls out — it pulls tips and verifies on PulseChain locally.
+            </p>
+            <ol>
+              <li>Create a small Ubuntu VPS (e.g. Hetzner: <strong>Create Resource</strong> → <strong>Server</strong> → Ubuntu 24.04). Add an SSH <em>public</em> key (the <code>.pub</code> line), not the fingerprint.</li>
+              <li>On the VPS: install Node, run <code>relay/</code>, set <code>RELAY_TOKEN</code>.</li>
+              <li>Put HTTPS in front (Caddy / nginx). Never expose desk port <code>8787</code>.</li>
+              <li>Tip page (GitHub Pages or <code>payer/</code>): set <code>__PULSETEXT_API__</code> to that HTTPS origin.</li>
+              <li>Settings: Tip relay URL + token, Website origin for the tip page domain.</li>
+            </ol>
+            <p>
+              Step-by-step: <code>relay/README.md</code> in the PulseTEXT repo. With tip relay on, local
+              <code>8788</code> stays off.
+            </p>
+          </article>
+          <article class="howto-step">
+            <h3>6 · Overlay</h3>
+            <p>
+              Open overlay and add <code>/overlay</code> as an OBS browser source. Customize look
+              and position in Overlay settings. Play on the desk — the overlay follows. No extra windows.
+            </p>
+            <p class="howto-actions">
+              <a class="btn" href="/overlay" target="_blank" rel="noopener">Open overlay</a>
+            </p>
+          </article>
+          <article class="howto-step">
+            <h3>7 · Run the desk</h3>
+            <ol>
+              <li>Lines land in the inbox. Sort by tip, newest, or tag.</li>
+              <li>Play puts a line on air and speaks it. Stop clears overlay + TTS.</li>
+              <li>Tags and caller cards live on each line.</li>
+              <li>On-air voice, tags, and chain watch are in Settings.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/ops.js"></script>
+      <p class="note muted" style="margin:1rem;font-size:0.8rem;opacity:0.7">MIT · not financial advice.</p>
+  </body>
+</html>

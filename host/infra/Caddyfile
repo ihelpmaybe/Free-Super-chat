@@ -1,0 +1,11 @@
+# TLS in front of the payer port only. Desk/overlay stay on 127.0.0.1:8787.
+#
+#   caddy run --config infra/Caddyfile
+#
+# DNS A/AAAA for the host’s domain → this PC, then:
+#   set PULSETEXT_DOMAIN=payer.example.com
+
+{$PULSETEXT_DOMAIN:localhost} {
+	encode gzip
+	reverse_proxy 127.0.0.1:8788
+}
