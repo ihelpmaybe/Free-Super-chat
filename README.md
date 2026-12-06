@@ -29,6 +29,17 @@ There is **no shared tip cloud**. The public tip page on the hub is a **download
 | Tip page | `tip/` | Viewers: name, tip, spoken line |
 | Host desk | `host/` | Ops inbox, OBS overlay, tip-relay source |
 | Runbook | [`host/README.md`](./host/README.md) | Full setup (desk → tip → relay → OBS) |
+| Teach course | [`teach/COURSE.md`](./teach/COURSE.md) | Slideshow · speech · how to teach · Google Slides |
+
+## Teach (slideshow + speech)
+
+End-to-end class for hosts and instructors:
+
+- **Slides:** [`teach/free-super-chat.pptx`](./teach/free-super-chat.pptx)  
+- **Speech:** [`teach/SPEECH.md`](./teach/SPEECH.md)  
+- **Train the teacher:** [`teach/TEACH-OTHERS.md`](./teach/TEACH-OTHERS.md)  
+- **Google Slides import:** [`teach/GOOGLE-SLIDES.md`](./teach/GOOGLE-SLIDES.md)  
+- **Servers / Pi / tunnels:** [`host/TIP-RELAY-HOSTS.md`](./host/TIP-RELAY-HOSTS.md)
 
 ## How hosts use it
 
