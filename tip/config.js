@@ -1,3 +1,4 @@
-﻿// GitHub Pages tip face: REQUIRED — this deployment's public tip-relay HTTPS origin.
-// Forks/other hosts must replace this with their own relay. Never put wallets or secrets here.
-window.__PULSETEXT_API__ = "https://77.42.43.113.sslip.io";
+﻿// Public hub tip face ships with NO tip API.
+// Each host boots their own desk + tip relay when streaming, then sets this to that
+// HTTPS origin (no path, no secrets). Empty = download/demo shell, not a live show.
+window.__PULSETEXT_API__ = "";
