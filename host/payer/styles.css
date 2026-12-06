@@ -1,5 +1,7 @@
-/* Desk styles — split modules. Rebuild: python scripts/peel_desk_styles.py */
+/* PulseTEXT desk styles — modular (keep imports in this order). */
 @import url("./styles/base.css");
 @import url("./styles/ops.css");
+@import url("./styles/inbox.css");
+@import url("./styles/desk-extra.css");
 @import url("./styles/overlay.css");
 @import url("./styles/modals.css");

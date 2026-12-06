@@ -1,0 +1,365 @@
+/* Desk toggles / AI / board range — peeled from base.css */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.toggle-row small {
+  display: block;
+  margin-top: 0.2rem;
+  text-transform: none;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+}
+
+.toggle-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+#addPulseChainStatus {
+  margin-top: 0.4rem;
+}
+
+.ai-config {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.ai-config label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ai-config input {
+  width: 100%;
+  min-width: 0;
+}
+
+.clarify-quiz {
+  display: grid;
+  gap: 0.65rem;
+  max-height: 14rem;
+  overflow: auto;
+}
+
+.clarify-q {
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.clarify-q.is-answered {
+  border-color: rgba(56, 120, 255, 0.4);
+}
+
+.clarify-prompt {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+.clarify-sample {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.clarify-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.clarify-choice {
+  margin: 0;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.clarify-choice:hover {
+  color: var(--ink);
+  border-color: rgba(242, 239, 232, 0.28);
+}
+
+.clarify-choice.is-on {
+  color: var(--ink);
+  border-color: rgba(56, 120, 255, 0.65);
+  background: rgba(56, 120, 255, 0.22);
+}
+
+@media (max-width: 520px) {
+  .taste-boxes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-config-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.spoof-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.55rem 0 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.spoof-row small {
+  display: block;
+  margin-top: 0.2rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.spoof-row input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.rating-scale {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.22rem;
+  margin: 0;
+  width: 100%;
+  max-width: 14rem;
+  user-select: none;
+}
+
+.rating-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  padding: 0.18rem 0;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.2;
+}
+
+.rating-cell:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.rating-scale.is-host .rating-cell.is-on {
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.rating-cell.is-filled {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rating-cell.is-on {
+  color: #0b0c0f;
+  font-weight: 700;
+  border-color: transparent;
+}
+
+.rating-scale.rating-hot .rating-cell.is-filled {
+  background: rgba(255, 213, 106, 0.28);
+  border-color: rgba(255, 213, 106, 0.4);
+  color: #ffd56a;
+}
+.rating-scale.rating-hot .rating-cell.is-on {
+  background: #ffd56a;
+  color: #0b0c0f;
+}
+
+.rating-scale.rating-good .rating-cell.is-filled {
+  background: rgba(125, 255, 163, 0.22);
+  border-color: rgba(125, 255, 163, 0.4);
+  color: #7dffa3;
+}
+.rating-scale.rating-good .rating-cell.is-on {
+  background: #7dffa3;
+  color: #0b0c0f;
+}
+
+.rating-scale.rating-meh .rating-cell.is-filled {
+  background: rgba(201, 194, 180, 0.18);
+  border-color: rgba(201, 194, 180, 0.35);
+  color: #c9c2b4;
+}
+.rating-scale.rating-meh .rating-cell.is-on {
+  background: #c9c2b4;
+  color: #0b0c0f;
+}
+
+.rating-scale.rating-skip .rating-cell.is-filled {
+  background: rgba(255, 143, 143, 0.2);
+  border-color: rgba(255, 143, 143, 0.4);
+  color: #ff8f8f;
+}
+.rating-scale.rating-skip .rating-cell.is-on {
+  background: #ff8f8f;
+  color: #0b0c0f;
+}
+
+#liveDot {
+  color: #7dffa3;
+}
+
+.board-range {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin: 0 0 1.1rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.board-range-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+
+.board-range-btn.is-on {
+  background: rgba(255, 59, 92, 0.18);
+  color: var(--ink);
+}
+
+.board-range-btn:hover:not(.is-on) {
+  color: var(--ink);
+}
+
+.rank-cell {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--accent);
+  width: 2.5rem;
+}
+
+tr.rank-1 .rank-cell {
+  color: #ffd56a;
+}
+tr.rank-2 .rank-cell {
+  color: #d7dde8;
+}
+tr.rank-3 .rank-cell {
+  color: #d4a574;
+}
+
+@media (max-width: 640px) {
+  .btn,
+  .ghost {
+    font-size: 0.88rem;
+    padding: 0.65rem 0.95rem;
+  }
+
+  .cta-row {
+    margin-top: 1.25rem;
+    gap: 0.65rem;
+  }
+
+  .cta-row .btn,
+  .cta-row .btn.primary {
+    flex: 1 1 auto;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .top-actions .btn,
+  .top-actions .ghost {
+    padding: 0.55rem 0.8rem;
+  }
+
+  .wave {
+    opacity: 0.5;
+    width: min(90vw, 420px);
+    height: min(90vw, 420px);
+    right: -28%;
+    top: 0;
+  }
+
+  .stats {
+    gap: 0.65rem 0.75rem;
+  }
+
+  .stats dd {
+    font-size: 1rem;
+  }
+
+  table {
+    font-size: 0.75rem;
+    min-width: 28rem;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    /* `none` — leave no transform on the element. translateY(0) still
+       creates a containing block and breaks textarea caret/typing on Windows. */
+    transform: none;
+  }
+}
