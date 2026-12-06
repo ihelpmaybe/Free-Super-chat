@@ -1,4 +1,4 @@
-/* Desk toggles / AI / board range — peeled from base.css */
+/* Desk toggles and board-range controls. */
 .toggle-row {
   display: flex;
   align-items: center;

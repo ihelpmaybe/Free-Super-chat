@@ -73,7 +73,7 @@ const ERC20_ABI = [
 ];
 
 const NATIVE = "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE".toLowerCase();
-/** Legacy storage key — scrubbed; demo keys are never persisted. */
+/** Legacy storage key — cleared on boot; demo keys are never persisted. */
 const DEMO_KEY_LEGACY = "pulsetext.demo.pk";
 /** In-memory demo account only (page session). Not for real funds. */
 let demoAccountMemory = null;

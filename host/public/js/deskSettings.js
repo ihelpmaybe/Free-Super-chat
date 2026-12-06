@@ -1,4 +1,4 @@
-/** Settings / TTS / howto / chain watch — peeled from ops.js */
+/** Settings, TTS, howto, and chain-watch controls. */
 const {
   els,
   state,
@@ -352,7 +352,7 @@ function unlockBodyIfIdle() {
 
 
 
-/* Click wiring moved from deskOverlay */
+/* Settings and drawer click handlers. */
 els.deskMenuBtn?.addEventListener("click", () => {
   if (els.deskDrawer && !els.deskDrawer.hidden) closeDeskDrawer();
   else openDeskDrawer();

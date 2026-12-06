@@ -7,7 +7,7 @@ import {
   getSpeechPrefs,
 } from "./speech.js";
 
-/** Filled after desk peels mount. */
+/** Filled after desk modules load. */
 let pingOverlayCue = () => {};
 let pingOverlayPeers = () => {};
 let closeOverlayModal = () => {};
@@ -363,7 +363,7 @@ async function refreshPayee() {
 }
 
 
-// Desk peels (god-file split).
+// Desk feature modules.
 window.__PT_DESK__ = {
   els,
   state,

@@ -1,4 +1,4 @@
-/** PulseChain wallet helpers — peeled from app.js */
+/** PulseChain wallet helpers for the tip face. */
 
 export const PULSECHAIN = {
   id: 369,

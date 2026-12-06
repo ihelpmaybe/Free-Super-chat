@@ -1,4 +1,4 @@
-/** Inbox + tags + air — peeled from ops.js */
+/** Inbox, tags, and on-air playback. */
 const {
   els,
   state,
