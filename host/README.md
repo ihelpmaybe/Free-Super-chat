@@ -2,20 +2,33 @@
 
 > Part of the **Free Super Chat** monorepo ([ihelpmaybe/Free-Super-chat](https://github.com/ihelpmaybe/Free-Super-chat)). Tip page: `../tip/`. Hub: repo root. Desk installer may still say PulseTEXT.
 
-This folder runs on your **stream PC** (Ops + overlay) and on a small **VPS** (public tip API). Callers use the tip page in `../tip/` (or `npm run payer:pages` from `host/`).
+**Ops + overlay** run on your **stream PC**. The **tip relay** (`relay/`) is a separate small Node service you boot **when you go live** — there is no always-on shared tip cloud. Callers use `../tip/` (or `npm run payer:pages` from `host/`).
 
-**Never open port 8787 to the internet.** Only the VPS tip relay is public.
+**Never open port 8787 to the internet.** Only the tip relay (behind HTTPS) should be public.
 
 Replace every `YOUR_*` with your values. Never paste seed phrases, private keys, or `RELAY_TOKEN` into GitHub.
 
 | You will end up with | Example |
 |----------------------|---------|
-| Tip page (viewers) | `https://ihelpmaybe.github.io/free-super-chat/tip/` |
-| Tip API (HTTPS) | `https://tips.yourdomain.com` or `https://YOUR.IP.sslip.io` |
+| Tip page (viewers) | Hub demo, or your own Pages copy of `tip/` |
+| Tip API (HTTPS) | `https://tips.yourdomain.com` or `https://YOUR.IP.sslip.io` — **your** box |
 | Ops (you only) | `http://127.0.0.1:8787/ops` |
 | Overlay (OBS) | `http://127.0.0.1:8787/overlay` |
 
-Work in this order: **stream PC desk → tip page → VPS → wire Ops → OBS → test tip**.
+Work in this order: **stream PC desk → tip page → tip relay host → wire Ops → OBS → test tip**.
+
+### Where to run the tip relay
+
+Same `relay/` code everywhere. Pick one:
+
+| Host | When it fits |
+|------|----------------|
+| **Raspberry Pi** / other SBC on your LAN | Cheap always-ready box; Ops stays on the stream PC |
+| **VPS** (Hetzner, DigitalOcean, Linode, Oracle free tier, etc.) | Easy public HTTPS for remote callers — Parts 4–6 use Hetzner as a worked example |
+| **Home PC / NAS** | Boot only for the show, then shut down |
+| **This PC only** | Local practice (`EMULATE_CHAIN` + `:8788`) — not for public viewers |
+
+HTTPS in front of the relay is required for real callers (Caddy examples below). Free Let’s Encrypt via Caddy; optional free `*.sslip.io` hostname if you do not have a domain yet.
 
 ---
 
@@ -160,9 +173,10 @@ Commit, push, wait for Pages to rebuild. Then open `YOUR_TIP_PAGE_URL` — if AP
 
 ---
 
-## 4 · Create the VPS (Hetzner example)
+## 4 · Tip relay host — VPS example (Hetzner)
 
-Any Ubuntu 24.04 VPS works. These clicks are Hetzner Cloud.
+Skip this if you use a **Raspberry Pi**, home box, or another provider — install Node + clone this repo the same way, then jump to the relay `.env` / HTTPS steps.  
+Any Ubuntu 24.04 cloud VM works; these clicks are **Hetzner** as one worked example.
 
 1. Sign up at [console.hetzner.cloud](https://console.hetzner.cloud). Verify phone as `+` country code (US: `+1…`).
 2. Open a project (e.g. **Default**).

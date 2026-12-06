@@ -2,7 +2,8 @@
 
 ## Public faces
 
-- Hub + tip page are static. Tip payments go through the viewer's wallet and your tip relay HTTPS origin in `tip/config.js`.
+- Hub + tip page are static. The hub tip page ships with an empty tip API until each host sets `tip/config.js` to **their** tip relay HTTPS origin (relay is optional and only needed while live).
+- Tip payments go through the viewer's wallet and that host's relay — there is no shared tip cloud.
 - Do not put seeds, private keys, or relay tokens in this repo.
 
 ## Host desk (`host/`)
