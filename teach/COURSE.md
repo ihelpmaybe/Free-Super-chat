@@ -3,6 +3,8 @@
 End-to-end class for hosts and for people who will **teach** hosts.  
 Not financial advice. No shared tip cloud.
 
+**Mascot:** none yet — listed on the board mascot **need** roster until you supply art.
+
 | Artifact | What |
 |----------|------|
 | [free-super-chat.pptx](./free-super-chat.pptx) | Slideshow (also opens in Google Slides) |
