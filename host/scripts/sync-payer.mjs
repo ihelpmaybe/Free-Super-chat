@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,6 +17,18 @@ const files = [
 
 for (const name of files) {
   copyFileSync(join(root, "public", name), join(dest, name));
+}
+
+mkdirSync(join(dest, "js"), { recursive: true });
+copyFileSync(
+  join(root, "public", "js", "payerChain.js"),
+  join(dest, "js", "payerChain.js"),
+);
+
+const stylesSrc = join(root, "public", "styles");
+const stylesDest = join(dest, "styles");
+if (existsSync(stylesSrc)) {
+  cpSync(stylesSrc, stylesDest, { recursive: true });
 }
 
 const configSrc = join(root, "public", "config.js");

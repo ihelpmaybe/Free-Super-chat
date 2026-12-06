@@ -1,0 +1,91 @@
+.overlay-modal-panel {
+  width: min(36rem, 100%);
+  padding: 0.85rem 1rem 0.95rem;
+}
+
+.overlay-modal-panel .modal-head {
+  margin-bottom: 0.35rem;
+}
+
+.overlay-modal-hint {
+  margin: 0 0 0.55rem;
+}
+
+.overlay-config {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.overlay-tpl {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.overlay-tpl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.overlay-config-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.overlay-config label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.overlay-config select,
+.overlay-config input[type="text"],
+.overlay-config textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.overlay-config textarea {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.overlay-config .hint {
+  display: block;
+  margin: 0.05rem 0 0.15rem;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.68rem;
+}
+
+.overlay-config .spoof-row,
+.overlay-config .overlay-tts-row {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.85rem;
+  color: var(--ink);
+  padding: 0.25rem 0 0.35rem;
+}
+
+.overlay-config .ai-config-actions {
+  margin-top: 0.15rem;
+  gap: 0.4rem;
+}

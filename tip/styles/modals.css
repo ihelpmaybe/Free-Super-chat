@@ -1,0 +1,653 @@
+/* Tip settings/overlay modals — peeled from inbox.css */
+.settings-modal-panel {
+  width: min(26rem, 100%);
+}
+
+.tts-modal-panel {
+  width: min(30rem, 100%);
+  max-height: min(92vh, 46rem);
+  overflow: auto;
+}
+
+.settings-tts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.35rem 0 0;
+}
+
+.settings-tts-label {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-tts > .hint {
+  margin: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.settings-tts label {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-tts .tts-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.settings-tts .tts-label-row strong {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.settings-tts select,
+.settings-tts input[type="range"],
+.settings-tts input[type="text"],
+.settings-tts input[type="url"],
+.settings-tts input[type="password"] {
+  width: 100%;
+  min-width: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.settings-tts input[type="range"] {
+  accent-color: var(--accent);
+  height: 1.2rem;
+}
+
+.settings-tts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.settings-tts-byo {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.55rem 0 0.2rem;
+  border-top: 1px dashed var(--line);
+}
+
+.settings-tts-byo[hidden] {
+  display: none;
+}
+
+.settings-treasury {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-treasury .hint {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.7rem;
+}
+
+.settings-treasury input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+
+.settings-treasury-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.settings-snippet {
+  margin: 0.35rem 0 0.55rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.4rem;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 0.72rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.settings-ai-row {
+  margin: 0.65rem 0 0.55rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-list {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.settings-list .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.overlay-modal-panel {
+  width: min(36rem, 100%);
+  padding: 0.85rem 1rem 0.95rem;
+}
+
+.overlay-modal-hint {
+  margin: 0 0 0.55rem;
+}
+
+.overlay-config {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.overlay-tpl {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.overlay-tpl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.overlay-config-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.overlay-config label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.overlay-config select,
+.overlay-config input[type="text"],
+.overlay-config textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.overlay-config textarea {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.overlay-config .hint {
+  display: block;
+  margin: 0.05rem 0 0.15rem;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.68rem;
+}
+
+.overlay-config .spoof-row,
+.overlay-config .overlay-tts-row {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.85rem;
+  color: var(--ink);
+  padding: 0.25rem 0 0.35rem;
+}
+
+.overlay-config .ai-config-actions {
+  margin-top: 0.15rem;
+  gap: 0.4rem;
+}
+
+.tip-pill {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(255, 59, 92, 0.4);
+}
+
+.msg-tx {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pay-status {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pay-status.is-paid {
+  color: #7dffa3;
+  border: 1px solid rgba(125, 255, 163, 0.45);
+}
+
+.pay-status.is-not-paid {
+  color: #ff8f8f;
+  border: 1px solid rgba(255, 143, 143, 0.45);
+}
+
+.msg.is-tip .msg-text {
+  font-size: 0.92rem;
+}
+
+.rating-avg {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.msg-head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0;
+}
+
+.msg-amount {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.msg-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.msg audio {
+  width: 100%;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.toggle-row small {
+  display: block;
+  margin-top: 0.2rem;
+  text-transform: none;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+}
+
+.toggle-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+#addPulseChainStatus {
+  margin-top: 0.4rem;
+}
+
+.ai-config {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.ai-config label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ai-config input {
+  width: 100%;
+  min-width: 0;
+}
+
+.taste-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.taste-box {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.taste-box-title {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.taste-box.taste-clarify {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem 0.7rem;
+  border: 1px solid rgba(56, 120, 255, 0.35);
+  border-radius: 0.55rem;
+  background: rgba(56, 120, 255, 0.06);
+}
+
+.taste-clarify-hint {
+  margin: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.72rem;
+}
+
+.clarify-quiz {
+  display: grid;
+  gap: 0.65rem;
+  max-height: 14rem;
+  overflow: auto;
+}
+
+.clarify-q {
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.clarify-q.is-answered {
+  border-color: rgba(56, 120, 255, 0.4);
+}
+
+.clarify-prompt {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+.clarify-sample {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.clarify-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.clarify-choice {
+  margin: 0;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.clarify-choice:hover {
+  color: var(--ink);
+  border-color: rgba(242, 239, 232, 0.28);
+}
+
+.clarify-choice.is-on {
+  color: var(--ink);
+  border-color: rgba(56, 120, 255, 0.65);
+  background: rgba(56, 120, 255, 0.22);
+}
+
+.taste-box textarea {
+  width: 100%;
+  min-height: 7.5rem;
+  resize: vertical;
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.taste-box.taste-good textarea {
+  border-color: rgba(72, 180, 120, 0.35);
+}
+
+.taste-box.taste-bad textarea {
+  border-color: rgba(255, 59, 92, 0.35);
+}
+
+.taste-box textarea:focus {
+  outline: 1px solid rgba(242, 239, 232, 0.28);
+}
+
+.ai-config-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.spoof-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.55rem 0 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.spoof-row small {
+  display: block;
+  margin-top: 0.2rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.spoof-row input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.rating-scale {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.22rem;
+  margin: 0;
+  width: 100%;
+  max-width: 14rem;
+  user-select: none;
+}
+
+.rating-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  padding: 0.18rem 0;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.2;
+}
+
+.rating-cell:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.rating-scale.is-host .rating-cell.is-on {
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.rating-cell.is-filled {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rating-cell.is-on {
+  color: #0b0c0f;
+  font-weight: 700;
+  border-color: transparent;
+}
+
+.rating-scale.rating-hot .rating-cell.is-filled {
+  background: rgba(255, 213, 106, 0.28);
+  border-color: rgba(255, 213, 106, 0.4);
+  color: #ffd56a;
+}
+
+.rating-scale.rating-hot .rating-cell.is-on {
+  background: #ffd56a;
+  color: #0b0c0f;
+}
+
+.rating-scale.rating-good .rating-cell.is-filled {
+  background: rgba(125, 255, 163, 0.22);
+  border-color: rgba(125, 255, 163, 0.4);
+  color: #7dffa3;
+}
+
+.rating-scale.rating-good .rating-cell.is-on {
+  background: #7dffa3;
+  color: #0b0c0f;
+}
+
+.rating-scale.rating-meh .rating-cell.is-filled {
+  background: rgba(201, 194, 180, 0.18);
+  border-color: rgba(201, 194, 180, 0.35);
+  color: #c9c2b4;
+}
+
+.rating-scale.rating-meh .rating-cell.is-on {
+  background: #c9c2b4;
+  color: #0b0c0f;
+}
+
+.rating-scale.rating-skip .rating-cell.is-filled {
+  background: rgba(255, 143, 143, 0.2);
+  border-color: rgba(255, 143, 143, 0.4);
+  color: #ff8f8f;
+}
+
+.rating-scale.rating-skip .rating-cell.is-on {
+  background: #ff8f8f;
+  color: #0b0c0f;
+}
+
+#liveDot {
+  color: #7dffa3;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    /* `none` — leave no transform on the element. translateY(0) still
+       creates a containing block and breaks textarea caret/typing on Windows. */
+    transform: none;
+  }
+}

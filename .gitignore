@@ -9,3 +9,5 @@ host/.env.*
 tip/node_modules/
 *.log
 .DS_Store
+**/_peel_*.py
+**/*_peel_*.py
