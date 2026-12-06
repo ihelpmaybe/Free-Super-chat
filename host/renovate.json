@@ -12,9 +12,9 @@
     "schedule": ["before 8am on the first day of the month"]
   },
   "vulnerabilityAlerts": {
-    "enabled": false
+    "enabled": true
   },
-  "osvVulnerabilityAlerts": false,
+  "osvVulnerabilityAlerts": true,
   "prConcurrentLimit": 3,
   "prHourlyLimit": 2,
   "packageRules": [

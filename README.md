@@ -47,4 +47,6 @@ This tree replaces the old three-way split:
 
 ## Hygiene
 
-No seeds, private keys, or `.env` in git. MIT — see `LICENSE`. Not financial advice.
+No seeds, private keys, or `.env` in git. MIT — see `LICENSE`. Security notes: `SECURITY.md`. Not financial advice.
+
+Hub/tip use the tip-page mark as the interim favicon until a dedicated Free Super Chat brand asset is supplied.
