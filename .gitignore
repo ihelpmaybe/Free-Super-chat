@@ -13,3 +13,7 @@ tip/node_modules/
 **/*_peel_*.py
 _scan_*.py
 _scrub_*.py
+
+# Local phone cold-check captures (do not ship)
+_phone-cold/
+
