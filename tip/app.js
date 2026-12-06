@@ -174,7 +174,7 @@ function resetLineAfterSend() {
   syncNoMessage();
 }
 
-function scrubLegacyDemoKey() {
+function clearLegacyDemoKey() {
   try {
     localStorage.removeItem(DEMO_KEY_LEGACY);
     sessionStorage.removeItem(DEMO_KEY_LEGACY);
@@ -184,7 +184,7 @@ function scrubLegacyDemoKey() {
 }
 
 function loadOrCreateDemoAccount() {
-  scrubLegacyDemoKey();
+  clearLegacyDemoKey();
   if (demoAccountMemory) return demoAccountMemory;
   // Ephemeral only — never write private keys to localStorage/sessionStorage.
   demoAccountMemory = privateKeyToAccount(generatePrivateKey());
@@ -215,7 +215,7 @@ async function boot() {
     refreshAssets().catch(() => {});
   }, 30_000);
 
-  scrubLegacyDemoKey();
+  clearLegacyDemoKey();
   // Emulate: user clicks Demo wallet — no auto-restore of a stored key.
 }
 
