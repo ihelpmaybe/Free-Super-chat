@@ -464,7 +464,7 @@ async function sendToShow() {
   paintWallet();
   markSent();
   try {
-    window.IHMB?.hit?.("pulsetext", "tip");
+    window.IHMB?.hit?.("free-super-chat", "tip");
   } catch {
     /* visit pixel optional */
   }
