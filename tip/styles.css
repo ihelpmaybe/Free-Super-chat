@@ -1,0 +1,4 @@
+/* Tip face styles — split modules. Rebuild: python scripts/peel_styles.py */
+@import url("./styles/chrome.css");
+@import url("./styles/tip.css");
+@import url("./styles/board.css");

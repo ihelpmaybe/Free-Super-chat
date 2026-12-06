@@ -1,0 +1,5 @@
+/* Desk styles — split modules. Rebuild: python scripts/peel_desk_styles.py */
+@import url("./styles/base.css");
+@import url("./styles/ops.css");
+@import url("./styles/overlay.css");
+@import url("./styles/modals.css");

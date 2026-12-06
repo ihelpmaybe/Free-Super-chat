@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
-  <title>Free Super Chat — PulseTEXT Desk</title>
-  <meta name="description" content="0% fee Super Chat software for PulseChain streams. Download the Windows desk installer. Not financial advice." />
+  <title>Free Super Chat — PulseTEXT</title>
+  <meta name="description" content="0% fee Super Chat for PulseChain streams — Windows desk installer and tip page. Not financial advice." />
   <link rel="canonical" href="https://ihelpmaybe.github.io/free-super-chat/" />
   <style>
     html, body { background: #000; color: #e8e4dc; margin: 0; }
@@ -81,6 +81,31 @@
       color: #a8a8a8;
       word-break: break-all;
     }
+    .split {
+      display: grid;
+      gap: 1rem;
+      margin: 0 0 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .split { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 1rem 1rem 1.1rem;
+      background: #0c0c0c;
+    }
+    .card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 0 0 0.85rem;
+      font-size: 0.88rem;
+      color: #9a968e;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
@@ -88,17 +113,36 @@
     <p class="eyebrow"><a href="https://ihelpmaybe.github.io/">ihelpmaybe</a> · kit</p>
     <h1>Free Super Chat</h1>
     <p class="lede">
-      0% fee Super Chat software for PulseChain streams — PulseTEXT Desk.
-      Runs on your machine. Download the Windows installer, set your payment wallet, leave the desk open while you stream.
+      One product for PulseChain streams: Windows desk for the host, tip page for viewers.
+      0% fee Super Chat. Runs on your machine.
     </p>
+
+    <div class="split">
+      <div class="card">
+        <h2>Host — desk</h2>
+        <p>Install the Windows desk, set your payment wallet, leave Ops open while you stream.</p>
+        <div class="acts" style="margin:0">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/ihelpmaybe/Free-Super-chat/releases/download/1.0.1/PulseTEXT-Desk-Setup.exe"
+          >Download installer 1.0.1</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Viewers — tip page</h2>
+        <p>Name, tip, and a spoken line. Host decides what airs.</p>
+        <div class="acts" style="margin:0">
+          <a class="btn btn-primary" href="./tip/">Open tip page</a>
+        </div>
+      </div>
+    </div>
+
     <div class="acts">
-      <a
-        class="btn btn-primary"
-        href="https://github.com/ihelpmaybe/Free-Super-chat/releases/download/1.0.1/PulseTEXT-Desk-Setup.exe"
-      >Download installer 1.0.1</a>
       <a class="btn" href="https://github.com/ihelpmaybe/Free-Super-chat">GitHub</a>
       <a class="btn" href="https://github.com/ihelpmaybe/Free-Super-chat/releases/latest">Releases</a>
+      <a class="btn" href="https://github.com/ihelpmaybe/Free-Super-chat/tree/main/host">Host source</a>
     </div>
+
     <p class="note">
       After install: Ops at <code>http://127.0.0.1:8787/ops</code> · OBS overlay at
       <code>…/overlay</code>. Never expose that port to the internet.

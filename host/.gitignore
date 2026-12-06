@@ -1,0 +1,15 @@
+node_modules/
+dist/
+data/
+*.sqlite
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+tmp-*.json
+.githooks/*.sample
+
+# Local portable Node for better-sqlite3 (not shipped)
+.tools/
+

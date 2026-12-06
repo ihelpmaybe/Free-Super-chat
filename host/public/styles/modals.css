@@ -1,0 +1,362 @@
+.settings-modal-panel {
+  width: min(26rem, 100%);
+}
+
+.tts-modal-panel {
+  width: min(30rem, 100%);
+  max-height: min(92vh, 46rem);
+  overflow: auto;
+}
+
+.settings-tts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.35rem 0 0;
+}
+
+.settings-tts-label {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-tts > .hint {
+  margin: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.settings-tts label {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-tts .tts-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.settings-tts .tts-label-row strong {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.settings-tts select,
+.settings-tts input[type="range"],
+.settings-tts input[type="text"],
+.settings-tts input[type="url"],
+.settings-tts input[type="password"] {
+  width: 100%;
+  min-width: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.settings-tts input[type="range"] {
+  accent-color: var(--accent);
+  height: 1.2rem;
+}
+
+.settings-tts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.settings-tts-byo {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.55rem 0 0.2rem;
+  border-top: 1px dashed var(--line);
+}
+
+.settings-tts-byo[hidden] {
+  display: none;
+}
+
+.settings-treasury {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-treasury .hint {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.7rem;
+}
+
+.settings-treasury input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+
+.settings-treasury-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.settings-snippet {
+  margin: 0.35rem 0 0.55rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.4rem;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 0.72rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.settings-ai-row {
+  margin: 0.65rem 0 0.55rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-list {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.settings-list .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 7, 10, 0.72);
+}
+
+.modal-panel {
+  position: relative;
+  z-index: 1;
+  width: min(36rem, 100%);
+  max-height: min(92vh, 48rem);
+  overflow: auto;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  background: #14161c;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  user-select: text;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.modal-close {
+  flex-shrink: 0;
+}
+
+.howto-modal-panel {
+  width: min(40rem, 100%);
+}
+
+.howto-body {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.howto-step h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.howto-step p,
+.howto-step ol,
+.howto-step ul {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+
+.howto-step ol,
+.howto-step ul {
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.howto-step code {
+  font-size: 0.82em;
+  word-break: break-all;
+}
+
+.howto-step strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.howto-place-list a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.howto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.howto-step a.btn {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.howto-more {
+  margin-top: 0.7rem;
+}
+
+.howto-more summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.82rem;
+  list-style: none;
+}
+
+.howto-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.howto-more summary::after {
+  content: " ▾";
+  font-size: 0.7em;
+}
+
+.howto-more-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+}
+
+.howto-more-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.taste-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.taste-box {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.taste-box-title {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.taste-box.taste-clarify {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem 0.7rem;
+  border: 1px solid rgba(56, 120, 255, 0.35);
+  border-radius: 0.55rem;
+  background: rgba(56, 120, 255, 0.06);
+}
+
+.taste-clarify-hint {
+  margin: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.72rem;
+}
+
+.taste-box textarea {
+  width: 100%;
+  min-height: 7.5rem;
+  resize: vertical;
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.taste-box.taste-good textarea {
+  border-color: rgba(72, 180, 120, 0.35);
+}
+
+.taste-box.taste-bad textarea {
+  border-color: rgba(255, 59, 92, 0.35);
+}
+
+.taste-box textarea:focus {
+  outline: 1px solid rgba(242, 239, 232, 0.28);
+}

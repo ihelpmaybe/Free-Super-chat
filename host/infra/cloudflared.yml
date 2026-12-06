@@ -1,0 +1,15 @@
+# Safe public hole: tunnel the payer port only.
+# Never tunnel 127.0.0.1:8787 — that is desk + overlay.
+#
+#   cloudflared tunnel --config infra/cloudflared.yml run
+#
+# Or one-shot:
+#   cloudflared tunnel --url http://127.0.0.1:8788
+
+tunnel: pulsetext-payer
+credentials-file: /path/to/credentials.json
+
+ingress:
+  - hostname: payer.example.com
+    service: http://127.0.0.1:8788
+  - service: http_status:404
