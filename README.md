@@ -43,16 +43,17 @@ Practice without money: set `EMULATE_CHAIN=1` on the desk and point the tip page
 
 ## Where to run the tip relay (your choice)
 
-The tip relay is a small Node service (`host/relay/`). Put **HTTPS** in front (Caddy is documented). Pick whatever fits you:
+Small Node service (`host/relay/`) + HTTPS. **Not** locked to one cloud.
 
-| Option | Good when | Notes |
-|--------|-----------|--------|
-| **Raspberry Pi** (or similar always-on SBC) on your LAN | You stream often and want a cheap box that stays ready | Same relay install; use a domain or tunnel/HTTPS front. Keep Ops on the stream PC. |
-| **Cheap VPS** (Hetzner, DigitalOcean, Linode, Oracle free tier, etc.) | Callers are on the public internet and you want a simple public HTTPS URL | Step-by-step example in the runbook (Hetzner + Caddy + optional free `sslip.io` hostname). |
-| **Home PC / NAS** (only while streaming) | Occasional shows | Boot relay + HTTPS when you go live; shut it off after. |
-| **Local only** | Testing on one machine | Desk payer on `:8788` — not for public viewers. |
+**Provider links, Pi, tunnels, and the install block:** [`host/TIP-RELAY-HOSTS.md`](./host/TIP-RELAY-HOSTS.md)  
+**Full show wiring (desk → OBS):** [`host/README.md`](./host/README.md)
 
-You are not locked into one cloud. Same software; you choose the host.
+| Option | Good when |
+|--------|-----------|
+| **VPS** (Hetzner, DigitalOcean, Linode, Vultr, Oracle free, Lightsail, …) | Public callers, simple `https://…` |
+| **Raspberry Pi** / home box | Cheap / on-demand; add tunnel or port-forward for the public internet |
+| **Tunnel** (Cloudflare / Tailscale / ngrok) | No open home firewall |
+| **Local only** | Practice on one PC (`:8788`) — not for public viewers |
 
 ## Tip page config
 

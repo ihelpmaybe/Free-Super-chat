@@ -1,8 +1,9 @@
-# PulseTEXT tip relay (self-hosted VPS)
+# Free Super Chat — tip relay
 
-Host-owned public tip front door. Runs on **your** VPS — not the stream PC.
+Host-owned public tip front door. Runs on **your** box (VPS, Pi, home) — not the stream PC.  
+**Provider links + install cheat-sheet:** [`../TIP-RELAY-HOSTS.md`](../TIP-RELAY-HOSTS.md)
 
-PulseTEXT does **not** operate shared tip infrastructure. You ship the tool; each host runs desk + relay.
+No shared tip cloud. Each host runs desk + relay when they go live.
 
 ```text
 Callers     →  GitHub Pages / your site (tip UI)

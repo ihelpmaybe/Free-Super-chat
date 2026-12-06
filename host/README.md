@@ -19,16 +19,9 @@ Work in this order: **stream PC desk → tip page → tip relay host → wire Op
 
 ### Where to run the tip relay
 
-Same `relay/` code everywhere. Pick one:
+Same `relay/` code everywhere. **Links + install cheat-sheet:** [`TIP-RELAY-HOSTS.md`](./TIP-RELAY-HOSTS.md) (VPS providers, Pi, Cloudflare/Tailscale/ngrok).
 
-| Host | When it fits |
-|------|----------------|
-| **Raspberry Pi** / other SBC on your LAN | Cheap always-ready box; Ops stays on the stream PC |
-| **VPS** (Hetzner, DigitalOcean, Linode, Oracle free tier, etc.) | Easy public HTTPS for remote callers — Parts 4–6 use Hetzner as a worked example |
-| **Home PC / NAS** | Boot only for the show, then shut down |
-| **This PC only** | Local practice (`EMULATE_CHAIN` + `:8788`) — not for public viewers |
-
-HTTPS in front of the relay is required for real callers (Caddy examples below). Free Let’s Encrypt via Caddy; optional free `*.sslip.io` hostname if you do not have a domain yet.
+Parts 4–6 below = one **Hetzner** worked example. HTTPS required for real callers (Caddy; free Let’s Encrypt; optional `*.sslip.io`).
 
 ---
 
