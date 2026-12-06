@@ -118,7 +118,7 @@ export function createWalletApi({
     if (getState().emulate) await connectDemo();
     else await connectInjected();
     try {
-      window.IHMB?.hit?.("pulsetext", "connect");
+      window.IHMB?.hit?.("free-super-chat", "connect");
     } catch {
       /* visit pixel optional */
     }
