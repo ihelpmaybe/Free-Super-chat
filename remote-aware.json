@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "Free-Super-chat",
+  "name": "Free Super Chat",
+  "visit_slug": "free-super-chat",
+  "public": true,
+  "repo": "https://github.com/ihelpmaybe/Free-Super-chat",
+  "faces": [
+    { "role": "hub", "url": "https://ihelpmaybe.github.io/free-super-chat/" },
+    { "role": "tip", "url": "https://ihelpmaybe.github.io/free-super-chat/tip/" },
+    { "role": "board", "url": "https://ihelpmaybe.github.io/free-super-chat/tip/board.html" }
+  ],
+  "health_url": null,
+  "dependabot": true,
+  "package_dirs": ["host", "tip"],
+  "footer": true,
+  "analytics": true,
+  "sealed": false,
+  "notes": "Host desk Ops/overlay are loopback-only (:8787). Tip relay health is per-deploy; set health_url when a stable public HTTPS /health exists. Dual installer name PulseTEXT is secondary to Free Super Chat."
+}
