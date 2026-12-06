@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /host/
+Disallow: /tip/config.js
+
+Sitemap: https://ihelpmaybe.github.io/free-super-chat/sitemap.xml
