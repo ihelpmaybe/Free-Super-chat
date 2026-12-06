@@ -57,6 +57,7 @@ footer {
 
 .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -64,7 +65,9 @@ footer {
   border-bottom: 1px solid var(--line);
   background: rgba(11, 12, 15, 0.55);
   backdrop-filter: blur(10px);
-  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .top-actions {
@@ -80,10 +83,12 @@ footer {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.25rem, 4vw, 1.85rem);
+  font-size: clamp(1.05rem, 4vw, 1.85rem);
   letter-spacing: -0.04em;
-  white-space: nowrap;
-  flex-shrink: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .brand-link {
