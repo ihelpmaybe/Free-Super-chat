@@ -16,5 +16,5 @@
   "footer": true,
   "analytics": true,
   "sealed": false,
-  "notes": "Host desk Ops/overlay are loopback-only (:8787). Tip config.js may point at an sslip relay — set health_url to that origin+/health when TLS is stable. Installer filename PulseTEXT is secondary. Opaque EXE accepted by operator."
+  "notes": "No always-on tip server — hosts boot desk+relay per show; public tip config.js stays empty. Desk Ops/overlay loopback-only (:8787). Installer filename PulseTEXT is secondary. Opaque EXE accepted by operator."
 }

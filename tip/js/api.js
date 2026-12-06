@@ -44,10 +44,10 @@ export function looksLikeHtml(text) {
 export function apiOfflineMessage(detail) {
   const base = apiBase();
   if (!base) {
-    return "Tip API not set. Edit config.js — set __PULSETEXT_API__ to your VPS tip relay HTTPS origin.";
+    return "No tip server on this demo page. Hosts: run the desk + tip relay, then set __PULSETEXT_API__ in config.js to that HTTPS origin.";
   }
   if (looksLikeHtml(detail) || /site not found|404/i.test(String(detail || ""))) {
-    return `Tip API unreachable at ${base}. Check the VPS relay is up, and Website origin allows this tip page.`;
+    return `Tip API unreachable at ${base}. Start your tip relay (or fix the URL) and allow this tip page origin.`;
   }
   const msg = String(detail || "offline").trim().replace(/\s+/g, " ");
   return msg.length > 160 ? `${msg.slice(0, 157)}…` : msg;
@@ -57,7 +57,7 @@ export async function api(path, init) {
   const base = apiBase();
   if (!base && /github\.io$/i.test(location.hostname)) {
     throw new Error(
-      "Tip API not set. Edit config.js — set __PULSETEXT_API__ to your VPS tip relay HTTPS origin.",
+      "No tip server on this demo page. Hosts: run the desk + tip relay, then set __PULSETEXT_API__ in config.js to that HTTPS origin.",
     );
   }
   const res = await fetch(`${base}${path}`, init);
