@@ -1,6 +1,6 @@
-# Free Super Chat (PulseTEXT)
+# Free Super Chat
 
-**One product.** 0% fee Super Chat for PulseChain streams.
+**One product.** 0% fee Super Chat for PulseChain streams. (Desk installer binary may still be named PulseTEXT.)
 
 | Piece | Path | What |
 |-------|------|------|
