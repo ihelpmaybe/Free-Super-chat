@@ -17,7 +17,7 @@ window.__PULSETEXT_API__ = "";
 That is intentional. Free Super Chat does **not** run a shared tip server. When **you** stream:
 
 1. Run the host desk on your stream PC.
-2. Boot the tip relay on a machine you choose (Raspberry Pi, VPS, home box, etc.) — see [`../host/README.md`](../host/README.md).
+2. Boot the tip relay on a machine you choose — providers + Pi + tunnels: [`../host/TIP-RELAY-HOSTS.md`](../host/TIP-RELAY-HOSTS.md); full show wiring: [`../host/README.md`](../host/README.md).
 3. Set this file to **your** tip relay HTTPS origin (no path, no token, no wallet):
 
 ```js
