@@ -80,6 +80,11 @@ function showError(err) {
 
 async function loadBoard() {
   const base = apiBase();
+  if (!base) {
+    throw new Error(
+      "No tip server on this demo page. Hosts boot desk + relay when live, then set config.js.",
+    );
+  }
   const res = await fetch(
     `${base}/v1/leaderboard?range=${encodeURIComponent(range)}`,
   );
