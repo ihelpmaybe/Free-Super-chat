@@ -8,7 +8,7 @@
 
 set -euo pipefail
 
-RELAY_DIR="${RELAY_DIR:-/root/PulseTEXT/relay}"
+RELAY_DIR="${RELAY_DIR:-/root/Free-Super-chat/host/relay}"
 SERVICE_NAME="pulsetext-relay"
 SERVICE_FILE="/etc/systemd/system/${SERVICE_NAME}.service"
 

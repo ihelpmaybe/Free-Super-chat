@@ -1,8 +1,8 @@
-﻿# PulseTEXT host desk — Free Super Chat (`host/`)
+﻿# Free Super Chat — host desk (`host/`)
 
-> Part of the **Free Super Chat** monorepo. Tip page: `../tip/`. Hub: repo root.
+> Part of the **Free Super Chat** monorepo ([ihelpmaybe/Free-Super-chat](https://github.com/ihelpmaybe/Free-Super-chat)). Tip page: `../tip/`. Hub: repo root. Desk installer may still say PulseTEXT.
 
-This folder runs on your **stream PC** (Ops + overlay) and on a small **VPS** (public tip API). Callers use the tip page in `../tip/` (or `npm run payer:pages`).
+This folder runs on your **stream PC** (Ops + overlay) and on a small **VPS** (public tip API). Callers use the tip page in `../tip/` (or `npm run payer:pages` from `host/`).
 
 **Never open port 8787 to the internet.** Only the VPS tip relay is public.
 
@@ -45,8 +45,8 @@ You want `v22` or newer. If `node` is not found, close and reopen the terminal a
 ### 1.1 Clone and install
 
 ```bash
-git clone https://github.com/ihelpmaybe/PulseTEXT-back.git
-cd PulseTEXT-back
+git clone https://github.com/ihelpmaybe/Free-Super-chat.git
+cd Free-Super-chat/host
 cp .env.example .env
 npm install
 ```
@@ -115,45 +115,34 @@ Do **not** put the seed phrase, private key, or this address into the tip page `
 
 Callers open this URL in chat. It is static files only.
 
-### 3.1 Easiest path — fork / copy PulseTEXT-front
+### 3.1 Canonical tip face (recommended)
 
-1. Open [PulseTEXT-front](https://github.com/ihelpmaybe/PulseTEXT-front).
-2. Fork it, **or** create a new public repo and upload these files to the **repo root** (not a subfolder):
-   - `index.html`, `app.js`, `config.js`, `speech.js`, `styles.css`, `board.html`, `board.js`, favicons, etc.
-3. Alternate from this back repo (after `npm install`):
-
-```bash
-npm run payer:pages
-```
-
-Upload everything inside `dist/payer-pages/` to the front repo root.
-
-### 3.2 Turn on Pages
-
-In the **front** repo on GitHub:
-
-1. **Settings** → **Pages**
-2. Source: **Deploy from a branch**
-3. Branch: `main` (or `master`) / folder: `/ (root)`
-4. Save. Wait 1–2 minutes.
-
-Your public tip URL will look like:
+Public tip for this product already lives at:
 
 ```text
-https://YOUR_GITHUB_USERNAME.github.io/YOUR_TIP_REPO/
+https://ihelpmaybe.github.io/free-super-chat/tip/
 ```
 
-Write that down as `YOUR_TIP_PAGE_URL`.
+Source is the monorepo folder `tip/` (synced to the hub Pages site). Use that URL as `YOUR_TIP_PAGE_URL` unless you host your own fork.
 
-`YOUR_WEBSITE_ORIGIN` is only the origin (no path), e.g.:
+`YOUR_WEBSITE_ORIGIN` for the hub deploy:
 
 ```text
-https://YOUR_GITHUB_USERNAME.github.io
+https://ihelpmaybe.github.io
 ```
+
+### 3.2 Your own Pages fork (optional)
+
+1. Clone [Free-Super-chat](https://github.com/ihelpmaybe/Free-Super-chat).
+2. Publish the contents of `tip/` (or run from `host/` after `npm install`: `npm run payer:pages` and upload `dist/payer-pages/`).
+3. GitHub → **Settings** → **Pages** → deploy from `main` / root (or your chosen folder).
+4. Tip URL shape: `https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO/` (or `…/tip/` if nested).
+
+Write that down as `YOUR_TIP_PAGE_URL`. Origin only (no path) is `YOUR_WEBSITE_ORIGIN`.
 
 ### 3.3 Point `config.js` at the VPS (do this after Part 4 has HTTPS)
 
-Open `config.js` in the front repo. It must be **exactly** your relay HTTPS origin — no path, no wallet, no token:
+Open `tip/config.js` in the monorepo (or the same file on your Pages deploy). It must be **exactly** your relay HTTPS origin — no path, no wallet, no token:
 
 ```js
 window.__PULSETEXT_API__ = "https://YOUR_TIP_DOMAIN";
@@ -237,27 +226,21 @@ node -v
 
 Expect Node `v22`+.
 
-### 5.1 Clone into the folder the helper expects
+### 5.1 Clone the monorepo (relay lives under `host/relay`)
 
-`hetzner-relay.sh` defaults to `/root/PulseTEXT/relay`. Clone with that folder name:
+`hetzner-relay.sh` defaults to `/root/Free-Super-chat/host/relay`. Clone like this:
 
 ```bash
 cd /root
-git clone https://github.com/ihelpmaybe/PulseTEXT-back.git PulseTEXT
-cd PulseTEXT/relay
+git clone https://github.com/ihelpmaybe/Free-Super-chat.git
+cd Free-Super-chat/host/relay
 cp .env.example .env
 ```
 
-If you already cloned as `PulseTEXT-back`, either:
+If the tree is somewhere else, always pass:
 
 ```bash
-mv /root/PulseTEXT-back /root/PulseTEXT
-```
-
-or always pass:
-
-```bash
-RELAY_DIR=/root/PulseTEXT-back/relay bash hetzner-relay.sh install
+RELAY_DIR=/path/to/Free-Super-chat/host/relay bash hetzner-relay.sh install
 ```
 
 ### 5.2 Create `RELAY_TOKEN`
@@ -281,13 +264,13 @@ PORT=8790
 HOST=127.0.0.1
 RELAY_TOKEN=paste_the_openssl_hex_here
 DATABASE_PATH=./data/relay.sqlite
-PAYER_ORIGIN=https://YOUR_GITHUB_USERNAME.github.io
+PAYER_ORIGIN=https://ihelpmaybe.github.io
 ```
 
 Notes:
 
 - Use `HOST=127.0.0.1` when Caddy will terminate HTTPS on this box. Ignore `0.0.0.0` in `.env.example` for that setup.
-- `PAYER_ORIGIN` = tip page origin (scheme + host, no path). Comma-separate if you have more than one.
+- `PAYER_ORIGIN` = tip page origin (scheme + host, no path). Canonical hub tip uses `https://ihelpmaybe.github.io`. Comma-separate if you have more than one.
 
 Save in nano: `Ctrl+O`, Enter, then `Ctrl+X`.
 
@@ -476,10 +459,10 @@ Tip page `config.js` for local:
 window.__PULSETEXT_API__ = "http://127.0.0.1:8788";
 ```
 
-Serve the front:
+Serve the tip folder:
 
 ```bash
-cd PulseTEXT-front
+cd ../tip
 npx serve -l 8080
 ```
 
@@ -492,7 +475,7 @@ Open `http://localhost:8080` and Ops. Switch back to `EMULATE_CHAIN=0` + VPS bef
 **Stream PC**
 
 ```bash
-cd PulseTEXT-back
+cd Free-Super-chat/host
 npm run dev
 # or production:
 npm run build && npm start
@@ -501,7 +484,7 @@ npm run build && npm start
 **VPS**
 
 ```bash
-cd /root/PulseTEXT/relay
+cd /root/Free-Super-chat/host/relay
 bash hetzner-relay.sh status
 bash hetzner-relay.sh logs
 bash hetzner-relay.sh restart
@@ -527,7 +510,7 @@ URL must be exactly `http://127.0.0.1:8787/overlay`; desk running; you must **Pl
 Desk only pulls while `npm run dev` / `npm start` is running on the stream PC.
 
 **`hetzner-relay.sh install` says relay dir missing**  
-Code is not at `/root/PulseTEXT/relay`. Move/rename or set `RELAY_DIR=…`.
+Code is not at `/root/Free-Super-chat/host/relay`. Move/rename or set `RELAY_DIR=…`.
 
 ---
 
@@ -553,5 +536,5 @@ More VPS notes: [`relay/README.md`](relay/README.md).
 
 ---
 
-*Self-hosted only: each host runs their own desk + relay. There is no shared PulseTEXT tip cloud.*
+*Self-hosted only: each host runs their own desk + relay. There is no shared Free Super Chat tip cloud.*
 

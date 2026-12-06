@@ -88,11 +88,11 @@ node -v
 Get the code onto the box (pick one):
 
 ```bash
-# Option 1 — clone your PulseTEXT repo
-git clone https://github.com/YOUR/pulseTEXT.git
-cd pulseTEXT/relay
+# Option 1 — clone Free Super Chat monorepo
+git clone https://github.com/ihelpmaybe/Free-Super-chat.git
+cd Free-Super-chat/host/relay
 
-# Option 2 — upload only the relay/ folder (scp/sftp), then:
+# Option 2 — upload only the host/relay/ folder (scp/sftp), then:
 cd relay
 ```
 
