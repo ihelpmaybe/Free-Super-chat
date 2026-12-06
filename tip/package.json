@@ -1,7 +1,7 @@
 {
-  "name": "pulsetext-front",
+  "name": "free-super-chat-tip",
   "version": "1.0.0",
-  "description": "Live tip face (hub): https://ihelpmaybe.github.io/pulsetext/  \r This repo: https://ihelpmaybe.github.io/PulseTEXT-front/ (enable Pages from `main` / root if needed)",
+  "description": "Free Super Chat tip page — tip on PulseChain and send a spoken line. 0% fees in-app. Not financial advice.",
   "main": "app.js",
   "scripts": {
     "build:viem": "esbuild ./scripts/viem-entry.mjs --bundle --format=esm --outfile=vendor/viem-lite.js --platform=browser --target=es2022 --minify",
@@ -10,20 +10,24 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ihelpmaybe/PulseTEXT-front.git"
+    "url": "git+https://github.com/ihelpmaybe/Free-Super-chat.git"
   },
   "keywords": [],
   "author": "",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/ihelpmaybe/PulseTEXT-front/issues"
+    "url": "https://github.com/ihelpmaybe/Free-Super-chat/issues"
   },
-  "homepage": "https://github.com/ihelpmaybe/PulseTEXT-front#readme",
+  "homepage": "https://ihelpmaybe.github.io/free-super-chat/tip/",
   "dependencies": {
     "viem": "2.31.3"
   },
   "devDependencies": {
-    "esbuild": "0.25.0"
+    "esbuild": "0.25.0",
+    "ws": "8.23.0"
+  },
+  "overrides": {
+    "ws": "8.23.0"
   },
   "allowScripts": {
     "esbuild@0.25.0": true
