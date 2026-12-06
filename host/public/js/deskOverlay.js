@@ -1,4 +1,4 @@
-/** Overlay desk controls — peeled from ops.js */
+/** Overlay desk controls and templates. */
 const {
   els,
   state,

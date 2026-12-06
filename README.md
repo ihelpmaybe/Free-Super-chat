@@ -45,7 +45,7 @@ This tree replaces the old three-way split:
 - `PulseTEXT-back` → `host/` (legacy private clone redirects here)
 - Prior Free Super Chat peek → root hub
 
-## Hygiene
+## Security
 
 No seeds, private keys, or `.env` in git. MIT — see `LICENSE`. Security notes: `SECURITY.md`. Not financial advice.
 

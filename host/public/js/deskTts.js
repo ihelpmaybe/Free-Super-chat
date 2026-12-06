@@ -1,4 +1,4 @@
-/** Desk TTS — peeled from deskSettings.js */
+/** Desk TTS preferences and speak controls. */
 const {
   els,
   state,
