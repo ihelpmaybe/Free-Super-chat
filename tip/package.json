@@ -20,7 +20,7 @@
   },
   "homepage": "https://ihelpmaybe.github.io/free-super-chat/tip/",
   "dependencies": {
-    "viem": "2.31.3"
+    "viem": "2.58.8"
   },
   "devDependencies": {
     "esbuild": "0.25.0",
