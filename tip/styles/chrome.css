@@ -50,7 +50,7 @@ body {
 
 .top,
 main,
-footer {
+.show-wallet-bar {
   position: relative;
   z-index: 1;
 }
@@ -257,7 +257,7 @@ textarea {
   min-height: 1.2em;
 }
 
-footer {
+.show-wallet-bar {
   padding: 1rem 1.1rem 2rem;
   border-top: 1px solid var(--line);
   font-size: 0.78rem;
