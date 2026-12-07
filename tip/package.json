@@ -23,7 +23,7 @@
     "viem": "2.31.3"
   },
   "devDependencies": {
-    "esbuild": "0.25.0",
+    "esbuild": "0.28.2",
     "ws": "8.23.1"
   },
   "overrides": {
