@@ -18,6 +18,12 @@ import { setStatusMessage } from "./js/status.js";
 import { api, apiOfflineMessage } from "./js/api.js";
 import { createWalletApi } from "./js/wallet.js";
 import { sendPayment as sendPaymentTx } from "./js/sendPayment.js";
+import {
+  loadPulseRpcs,
+  pulseRpcUrl,
+  pulseRpcList,
+  mountRpcPanel,
+} from "./js/rpcConfig.js";
 
 const PULSECHAIN = {
   id: 369,
@@ -33,6 +39,12 @@ const PULSECHAIN_ADD = {
   rpcUrls: ["https://rpc.pulsechain.com"],
   blockExplorerUrls: ["https://scan.pulsechain.com"],
 };
+
+function applyPulseRpcs(urls) {
+  const list = urls?.length ? urls : pulseRpcList();
+  PULSECHAIN.rpcUrls = { default: { http: list } };
+  PULSECHAIN_ADD.rpcUrls = list;
+}
 
 const NO_WALLET_MSG =
   "No wallet found. Get Internet Money, then come back.";
@@ -192,6 +204,8 @@ function loadOrCreateDemoAccount() {
 }
 
 async function boot() {
+  mountRpcPanel();
+  applyPulseRpcs(await loadPulseRpcs());
   const [health, assets] = await Promise.all([
     api("/health"),
     api("/v1/assets"),
@@ -317,6 +331,7 @@ const { ensurePulseChain, addPulseChainFromHowto, connect } = createWalletApi({
   getState: () => state,
   setState: (patch) => Object.assign(state, patch),
   els,
+  getRpcUrl: pulseRpcUrl,
 });
 
 function selectedAsset() {
@@ -387,6 +402,7 @@ async function sendPayment(quote, commit) {
     NATIVE,
     ERC20_ABI,
     ensurePulseChain,
+    getRpcUrl: pulseRpcUrl,
   });
 }
 
