@@ -1,7 +1,12 @@
 from pathlib import Path
 import re
 
-ROOT = Path(r"c:\Users\user\Desktop\windows-clone\PulseTEXT-back\public")
+# Sibling product face (override with PULSETEXT_PUBLIC if the folder lives elsewhere)
+ROOT = Path(__file__).resolve().parents[3] / "PulseTEXT-back" / "public"
+if not ROOT.is_dir():
+    import os
+
+    ROOT = Path(os.environ.get("PULSETEXT_PUBLIC", ROOT))
 src_path = ROOT / "styles.css"
 css = src_path.read_text(encoding="utf-8")
 
