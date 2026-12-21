@@ -18,12 +18,12 @@
     "prepare": "node scripts/git-lock.mjs"
   },
   "dependencies": {
-    "@hono/node-server": "2.1.11",
+    "@hono/node-server": "2.1.13",
     "better-sqlite3": "11.10.0",
     "drizzle-orm": "0.45.4",
-    "hono": "5.0.2",
+    "hono": "5.0.3",
     "msedge-tts": "2.1.1",
-    "viem": "2.58.13",
+    "viem": "2.58.14",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -57,7 +57,7 @@
     "toml": "5.0.1",
     "decode-uri-component": "0.5.1",
     "uuid": "11.1.1",
-    "@hono/node-server": "2.1.11",
+    "@hono/node-server": "2.1.13",
     "zod": "4.6.7"
   }
 }
