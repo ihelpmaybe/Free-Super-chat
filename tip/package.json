@@ -24,10 +24,10 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "ws": "8.23.2"
+    "ws": "8.23.3"
   },
   "overrides": {
-    "ws": "8.23.2"
+    "ws": "8.23.3"
   },
   "allowScripts": {
     "esbuild@0.25.0": true
